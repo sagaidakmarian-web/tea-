@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tea Timer</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#fff;color:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;margin:0}
+.tea-icons{display:flex;gap:10px;margin-bottom:20px}
+.tea-icon{width:40px;height:40px;transition:filter .3s ease}
+button{background:#000;color:#fff;padding:10px 20px;border:none;border-radius:8px;font-size:18px;cursor:pointer;margin-top:20px}
+button:disabled{background:grey;cursor:not-allowed}
+#timer{font-size:24px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="tea-icons" id="teaIcons"></div>
+<div id="timer">00:00</div>
+<button id="waterBtn">Water</button>
+<button id="resetBtn" style="display:none;">🔄</button>
+<script>
+const teaIconsContainer=document.getElementById('teaIcons'),timerDisplay=document.getElementById('timer'),waterBtn=document.getElementById('waterBtn'),resetBtn=document.getElementById('resetBtn');
+const teaIconBase64="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAQAAAAAYLlVAAAA8klEQVR4nO3ZMQ6CMBBA0RtSckmjIglNS2wU2R4UfwgVsXkEYYDsIgwSPxJIKZvyObm/TfbtM7ecT7qez4gu/uTOS3KFWKclylWucOZFFWZab2pppqpYSJ/F7Ckq4TmFlX6SRYhygS1iGcTKziZyS6lnII8T5HhS3nM7rCXOWc+QhLKjlU+J3ywrAJmsP9Ywi3IAXpKoRZVRRZ1mOD8uVkhWoZJG5mkVqWW6p7B5z4g5kcc7G/ggmFlc9SS4YwJ46kiZ2ZQSeKiXt6YdXjTN7xyvCScLAAAAAElFTkSuQmCC";
+let timer=0,clicks=0,interval;
+for(let i=0;i<10;i++){const img=document.createElement('img');img.src=teaIconBase64;img.className='tea-icon';teaIconsContainer.appendChild(img)}
+function updateTimerDisplay(){let m=Math.floor(timer/60),s=timer%60;timerDisplay.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`}
+function startTimer(){if(interval)return;interval=setInterval(()=>{if(timer>0){timer--;updateTimerDisplay()}else{clearInterval(interval);interval=null;teaIconsContainer.children[clicks-1].style.filter='contrast(50%)';if(clicks>=10){waterBtn.style.display='none';resetBtn.style.display='inline-block'}}},1000)}
+waterBtn.addEventListener('click',()=>{if(clicks<10){timer+=clicks===0?30:15;clicks++;updateTimerDisplay();startTimer()}});
+resetBtn.addEventListener('click',()=>{clicks=0;timer=0;updateTimerDisplay();Array.from(teaIconsContainer.children).forEach(img=>img.style.filter='');waterBtn.style.display='inline-block';resetBtn.style.display='none'});
+</script>
+</body>
+</html>
